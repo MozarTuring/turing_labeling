@@ -1,0 +1,16 @@
+prompt 应当遵循奥卡姆剃刀原则，已经够用了，就不要再加
+
+先生成 conversation 和先生成 system prompt 效果是一样的
+
+
+Why it is hard, frequently encountered error 400
+
+
+
+3 reject tool call: in parallel call, reject 2 count as 2
+
+No empty cell
+
+Turn number must be equal or greater than required
+
+3 turns should have sequential tool call

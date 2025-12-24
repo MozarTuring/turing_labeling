@@ -1,0 +1,25 @@
+use_case
+
+An elementary teacher checks live quotes and recent moves before trades, filters categories to shortlist purchases, and plans an outing and needs nearby options, details, and directions.
+
+
+"SETTING": [
+                    {
+                        "cellular": true,
+                        "device_id": "a1b2c3d4-5e6f-7a8b-9c0d-1e2f3a4b5c6d",
+                        "formatted_address": "The Palace Museum, No. 4 Jingshan Front Street, Dongcheng District, Beijing, China
+",
+                        "locale": "zh_CN",
+                        "location_service": true,
+                        "low_battery_mode": false,
+                        "utc_offset_seconds": 28800,
+                        "wifi": true,
+                        "latitude": 39.9163447,
+                        "longitude": 116.3971556,
+                        "place_id": "ChIJR7sG7y5y8TURpOPQ2R3mKCo"
+                    }
+                ]
+
+
+"The Palace Museum, No. 4 Jingshan Front Street, Dongcheng District, Beijing, China
+"

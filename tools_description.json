@@ -1,0 +1,884 @@
+[
+  {
+    "function": {
+      "description": "Search for content on Reddit across posts, comments, users, or communities.",
+      "name": "search_reddit",
+      "parameters": {
+        "properties": {
+          "filter": {
+            "description": "The type of content to filter and return.\nDefault: \"posts\"\nAllowed values: \"posts\", \"comments\", \"media\", \"users\", \"communities\"\nNote: \"users\" and \"communities\" filters are only available for sitewide searches",
+            "type": "string"
+          },
+          "search": {
+            "description": "The search term to look for. Can be any keyword or phrase.\nExample: \"investing\", \"best hiking trail in the bay area\"",
+            "type": "string"
+          },
+          "sort_type": {
+            "description": "How to sort the search results.\nDefault: \"relevance\"\nAllowed values: \"relevance\", \"hot\", \"top\", \"new\", \"comments\"",
+            "type": "string"
+          },
+          "subreddit": {
+            "description": "A specific subreddit to search within. Leave None to search sitewide.\nExample: \"wallstreetbets\",\nNote: Do not include the \"r/\" prefix",
+            "type": "string"
+          },
+          "time_filter": {
+            "description": "The time period to filter results by.\nDefault: \"all\"\nAllowed values: \"all\", \"year\", \"month\", \"week\", \"day\", \"hour\"\nNote: Only applicable when sort_type is \"relevance\" or \"comments\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "search"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get credit info about a track/tracks on spotify",
+      "name": "spotify_track_credits",
+      "parameters": {
+        "properties": {
+          "track_id": {
+            "description": "A single track id.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "track_id"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get detailed information about a specific Reddit post including comments.",
+      "name": "get_post_details",
+      "parameters": {
+        "properties": {
+          "url": {
+            "description": "The full URL of the Reddit post to get details for.\nMust be a valid Reddit post URL that includes the post ID.\nExample: \"https://www.reddit.com/r/wallstreetbets/comments/p0esdp/do_hedge_funds_beat_the_market_i_analyzed_the\"",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Set current system settings.\n\nAt least one value must be provided.",
+      "name": "set_system_settings",
+      "parameters": {
+        "properties": {
+          "cellular": {
+            "description": "True to turn on cellular service. False otherwise.",
+            "type": "boolean"
+          },
+          "locale": {
+            "description": "Locale to set to. In the form of <language>_<COUNTRY>, e.g. en_US.",
+            "type": "string"
+          },
+          "location_service": {
+            "description": "True to turn on location service. False otherwise.",
+            "type": "boolean"
+          },
+          "low_battery_mode": {
+            "description": "True to turn on low battery mode. False otherwise.",
+            "type": "boolean"
+          },
+          "utc_offset_seconds": {
+            "description": "Timezone to set to. In the form of number of offset seconds against UTC.\nE.g. -28800 represents UTC\u221208:00.",
+            "type": "integer"
+          },
+          "wifi": {
+            "description": "True to turn on wifi service. False otherwise.",
+            "type": "boolean"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get detailed info about a track/tracks on spotify",
+      "name": "spotify_track_details",
+      "parameters": {
+        "properties": {
+          "track_ids": {
+            "description": "A single track id or comma separated ids.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "track_ids"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get news related to business",
+      "name": "get_business_news",
+      "parameters": {
+        "properties": {
+          "lr": {
+            "description": "Language region parameter to specify the desired language and region of the news.\nDefault: en-US",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get current location service status.",
+      "name": "get_location_service_status",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get public holidays for a specific country and year.\n\nThis function retrieves all public holidays for a given country in a specified year.\nThe holidays include national holidays, religious observances, and other significant\ndates recognized by the country's government or cultural institutions.",
+      "name": "get_country_holidays_by_year",
+      "parameters": {
+        "properties": {
+          "country_code": {
+            "description": "The ISO 3166-1 alpha-2 country code (e.g., \"US\" for United States,\n\"GB\" for United Kingdom, \"CA\" for Canada, \"DE\" for Germany).",
+            "type": "string"
+          },
+          "year": {
+            "description": "The year for which to retrieve holidays (e.g., 2023, 2024).\nMust be a valid 4-digit year. Most countries have data available\nfor recent years and some future years.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "country_code"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Search for directions from origin to destination with preferred departure / arrival time\nfor several modes of transportation, including transit, driving, walking or cycling, and request best_guess,\npessimistic or optimistic traffic estimates",
+      "name": "get_directions",
+      "parameters": {
+        "properties": {
+          "arrival_time": {
+            "description": "Expected arrival time in ISO 8601 format with timezone offset.\nE.g. 2024-12-03T22:26-08:00. Can only be set if departure_time is not.",
+            "type": "string"
+          },
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.\nIf language and country are None, country will be inferred from user's locale if it has been set.",
+            "type": "string"
+          },
+          "departure_time": {
+            "description": "Expected departure time in ISO 8601 format with timezone offset.\nE.g. 2024-12-03T22:26-08:00. Can only be set if arrival_time is not.",
+            "type": "string"
+          },
+          "destination": {
+            "description": "place_id representing destination. Returned by search_place tool.",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.\nIf language and country are None, language will be inferred from user's locale if it has been set.",
+            "type": "string"
+          },
+          "mode": {
+            "description": "For the calculation of distances and directions, you may specify\nthe transportation mode to use. By default, driving mode is used.\nBy default, directions are calculated as driving directions.\nThe following travel modes are supported:\ndriving, walking, bicycling, transit",
+            "type": "string"
+          },
+          "origin": {
+            "description": "place_id representing origin. Returned by search_place tool.",
+            "type": "string"
+          },
+          "traffic_model": {
+            "description": "Specifies the assumptions to use when calculating time in traffic.\nThis setting affects the value returned in the duration_in_traffic field in the response,\nwhich contains the predicted time in traffic based on historical averages.\nThe traffic_model parameter may only be specified for driving directions where\nthe request includes a departure_time. The available values for this parameter are:\nbest_guess, pessimistic, optimistic",
+            "type": "string"
+          }
+        },
+        "required": [
+          "destination",
+          "origin"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Search for product details on amazon",
+      "name": "product_search",
+      "parameters": {
+        "properties": {
+          "category_id": {
+            "description": "Find products in a specific category / department (e.g. computers-intl-ship).\nUse the Product Category List endpoint to get a list of valid categories and their ids for\nthe country specified in the request.\nFor numeric Amazon category IDs, use the category parameter instead.\nDefault: aps (All Departments)",
+            "type": "string"
+          },
+          "country": {
+            "description": "Sets the Amazon domain, marketplace country, language and currency.\nDefault: US\nAllowed values: US, AU, BR, CA, CN, FR, DE, IN, IT, MX, NL, SG, ES, TR, AE, GB,\nJP, SA, PL, SE, BE, EG",
+            "type": "string"
+          },
+          "deals_and_discounts": {
+            "description": "Return deals and discounts in a specific condition.\nALL_DISCOUNTS, TODAYS_DEALS",
+            "type": "string"
+          },
+          "fields": {
+            "description": "A comma separated list of product fields to include in the response (field projection).\nBy default all fields are returned.\nExample product_price,product_url,is_best_seller,sales_volume",
+            "type": "string"
+          },
+          "four_stars_and_up": {
+            "description": "Return product listings with ratings of 4 stars & up.",
+            "type": "boolean"
+          },
+          "is_prime": {
+            "description": "Only return prime products.",
+            "type": "boolean"
+          },
+          "language": {
+            "description": "The language of the results. In case not specified,\nresults will be returned in the default domain language.\nSupported languages per country\n    US en_US, es_US\n    AU en_AU\n    BR pt_BR\n    CA en_CA, fr_CA\n    FR fr_FR, en_GB\n    DE de_DE, en_GB, cs_CZ, nl_NL, pl_PL, tr_TR, da_DK\n    IN en_IN, hi_IN, ta_IN, te_IN, kn_IN, ml_IN, bn_IN, mr_IN\n    IT it_IT, en_GB\n    MX es_MX\n    NL nl_NL, en_GB\n    SG en_SG\n    ES es_ES, pt_PT, en_GB\n    TR tr_TR\n    AE en_AE, ar_AE\n    GB en_GB\n    JP ja_JP, en_US, zh_CN\n    SA ar_AE, en_AE\n    PL pl_PL\n    SE sv_SE, en_GB\n    BE fr_BE, nl_BE, en_GB\n    EG ar_AE, en_AE",
+            "type": "string"
+          },
+          "max_price": {
+            "description": "Only return product offers with price lower than a certain value.\n`               Specified in the currency of the selected country.\nFor example, in case country=US, a value of 105.34 means $105.34.",
+            "type": "number"
+          },
+          "min_price": {
+            "description": "Only return product offers with price greater than a certain value.\nSpecified in the currency of the selected country.\nFor example, in case country=US, a value of 105.34 means $105.34.",
+            "type": "number"
+          },
+          "page": {
+            "description": "Results page to return.",
+            "type": "integer"
+          },
+          "product_condition": {
+            "description": "Return products in a specific condition.",
+            "type": "string"
+          },
+          "query": {
+            "description": "Search query (supports both free-form text queries or a product asin).",
+            "type": "string"
+          },
+          "seller_id": {
+            "description": "Find products sold by specific seller (merchant).\nMultiple sellers can be specified as a comma (,) separated list.",
+            "type": "string"
+          },
+          "sort_by": {
+            "description": "Return the results in a specific sort order.\nDefault: RELEVANCE\nAllowed values: RELEVANCE, LOWEST_PRICE, HIGHEST_PRICE, REVIEWS, NEWEST, BEST_SELLERS",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Returns only the address of the searched entity given the `place_id`, if available.",
+      "name": "place_details_and_return_address",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.",
+            "type": "string"
+          },
+          "place_id": {
+            "description": "Unique id representing the location. Returned by search_place tool.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "place_id"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Search for news based on a keyword",
+      "name": "search_news",
+      "parameters": {
+        "properties": {
+          "keyword": {
+            "description": "The search keyword to find relevant news articles.\nCan be any topic, person, company, event, or subject of interest.\nExamples: \"COVID-19\", \"Apple\", \"climate change\", \"Olympics\", \"AI technology\"",
+            "type": "string"
+          },
+          "lr": {
+            "description": "Language region parameter to specify the desired language and region of the news.\nIf not provided, the default value will be used.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Accepts a place as an address, latitude and longitude coordinates, or place_id.\nConverts one to the other two.\nAt least one of place_id, latitude & longitude, formatted_address must be provided.",
+      "name": "convert_place_id_lat_lon_address",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.\nIf language and country are None, country will be inferred from user's locale if it has been set.",
+            "type": "string"
+          },
+          "formatted_address": {
+            "description": "Formatted address to search for.",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.\nIf language and country are None, language will be inferred from user's locale if it has been set.",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Latitude to search for. Must be provided with longitude.",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Longitude to search for. Must be provided with latitude.",
+            "type": "number"
+          },
+          "place_id": {
+            "description": "Unique id representing the location. Returned by search_place tool.",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Request current longitude latitude",
+      "name": "get_current_longitude",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Return a list of place ids of place entities matching the search query.\nFor example \"pizza in New York\" or \"shoe stores near Ottawa\" or \"123 Main Street\".\nThe service responds with a list of places matching the text string and any location bias that has been set.\n\nThe service is especially useful for making ambiguous address queries in an automated system,\nand non-address components of the string may match businesses as well as addresses.\nExamples of ambiguous address queries are poorly-formatted addresses or requests that include non-address components\nsuch as business names.",
+      "name": "search_place_and_return_place_id",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Center latitude of the search radius. Must be provided with longitude and radius.",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Center longitude of the search radius. Must be provided with latitude and radius.",
+            "type": "number"
+          },
+          "query": {
+            "description": "The text string on which to search, for example: \"restaurant\" or \"123 Main Street\".\nThis must a place name, address, or category of establishments.\nAny other types of input can generate errors and are not guaranteed to return valid results.\nThe service will return candidate matches based on this string and order\nthe results based on their perceived relevance.",
+            "type": "string"
+          },
+          "radius": {
+            "description": "Defines the distance (in meters) within which to return place results. Ignored\nunless latitude and longitude are specified.\nYou may bias results to a specified circle by passing latitude longitude and a radius\nparameter. Doing so instructs the service to prefer showing results within that circle;\nresults outside the defined area may still be displayed. The radius will automatically be\nclamped to a maximum value of 50,000 meters.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Performs real time websearch over a webpage index based on textual query.\n\nSimilar to google search. Returns a list of search results, including a short summary snippet, webpage url etc.",
+      "name": "web_search",
+      "parameters": {
+        "properties": {
+          "query": {
+            "description": "Concise search query targeted for a search engine.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Set current cellular service status.",
+      "name": "set_cellular_status",
+      "parameters": {
+        "properties": {
+          "status": {
+            "description": "True to turn on cellular service. False otherwise.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Once you have a place_id from search_place,\nyou can request more details about a particular establishment or point of interest by calling\nplace_details request. place_details returns more comprehensive information about the indicated place such as\nits complete address, phone number, opening hours, user rating and reviews.",
+      "name": "place_details",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.\nIf language and country are None, country will be inferred from user's locale if it has been set.",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.\nIf language and country are None, language will be inferred from user's locale if it has been set.",
+            "type": "string"
+          },
+          "place_id": {
+            "description": "Unique id representing the location. Returned by search_place tool.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "place_id"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get the current time, represented in ISO 8601 datetime string with UTC offset.\n\nUTC offset is stored in settings database.",
+      "name": "get_current_iso_8601_datetime_with_utc_offset",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get current low battery mode status.",
+      "name": "get_low_battery_mode_status",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Returns only the delivery information (whether the place has delivery service) of the searched entity\ngiven the `place_id`, if available.",
+      "name": "place_details_and_return_delivery",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.",
+            "type": "string"
+          },
+          "place_id": {
+            "description": "Unique id representing the location. Returned by search_place tool.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "place_id"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Searches podcasts on spotify.",
+      "name": "search_spotify_podcasts",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "From the whole list, return a subsequence starting from offset, with length of limit.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "From the whole list, return a subsequence starting from offset, with length of limit.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search query for spotify.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get snapshot quotes for multiple securities (batch request).",
+      "name": "get_market_quotes_snapshots",
+      "parameters": {
+        "properties": {
+          "tickers": {
+            "description": "Comma-separated list of ticker symbols. Maximum 200 symbols.\nSupported formats:\n- Equity: A, AAPL, GM, MU, TSLA\n- Futures: ALI=F, CD=F, QM=F, ^IXIC, BTC-F\n- Forex: EURUSD=X, AUDUSD=X\n- Indexes: ^DJT, ^HSI, ^VIX, ^TRFK-TC\n- Mutual Funds & ETFs: SPY, AWSHX, VOO, XAIX.BE\n- Cryptocurrencies: BTC-USD, ETH-USD\n- Combination: AAPL,CD=F,^VIX,ADA-USD",
+            "type": "string"
+          }
+        },
+        "required": [
+          "tickers"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Searches for businesses in yelp.\n\nReturns a dict containing a list of search results, including basic info\nabout the businesses.",
+      "name": "search_yelp",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "Number of results per page.",
+            "type": "integer"
+          },
+          "location": {
+            "description": "String describing the region to search in.\nEnter exact locations. For example, use Roosevelt, NY not Roosevelt only.",
+            "type": "string"
+          },
+          "offset": {
+            "description": "If offset is set to 0, it means start from zero.\nIf offset is set to 20, it means to start showing after 20 results.",
+            "type": "integer"
+          },
+          "search_term": {
+            "description": "Enter any search term you want, just like on Yelp.\nEx. Coffee shop, Pizza shop, electrician, or plumber\nEx. Black Owned Saloon, Mexican pizza shop",
+            "type": "string"
+          }
+        },
+        "required": [
+          "location",
+          "search_term"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Searches local events based on search query.\n\nReturns a list of search results, including title, date, ticket info url etc.\nOnly returns 10 results at a time. Use start as an offset to find the next results.",
+      "name": "search_events",
+      "parameters": {
+        "properties": {
+          "date": {
+            "description": "Date for the event. Choose from\nany, today, tomorrow, week, weekend, next_week, month, next_month",
+            "type": "string"
+          },
+          "is_virtual": {
+            "description": "If true, only return virtual events.",
+            "type": "boolean"
+          },
+          "query": {
+            "description": "Search query including location. E.g. \"Concert in San Francisco\"",
+            "type": "string"
+          },
+          "start": {
+            "description": "Starting index within the search result list. The tool only returns 10 results at\na time. To fetch the remaining results, use the exact same rest of the arguments, and\nset start to your target offset.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get the list of supported country codes for holiday data.\n\nThis function retrieves all country codes that are supported by the public holidays API.\nEach country code follows the ISO 3166-1 alpha-2 standard (two-letter country codes).",
+      "name": "get_supported_country_codes",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Scrapes web page url and return body content.\n\nThe tool performs light boilerplate removal.",
+      "name": "scrape_webpage",
+      "parameters": {
+        "properties": {
+          "url": {
+            "description": "URL to be scraped.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Returns canonical information including a unique place_id, latitude, longitude and street address\nabout a set of places based on a string, based on the input parameter `fields`.\nFor example \"pizza in New York\" or \"shoe stores near Ottawa\" or \"123 Main Street\".\nThe service responds with a list of places matching the text string and any location bias that has been set.\n\nThe service is especially useful for making ambiguous address queries in an automated system,\nand non-address components of the string may match businesses as well as addresses.\nExamples of ambiguous address queries are poorly-formatted addresses or requests that include non-address components\nsuch as business names.",
+      "name": "search_place_and_specify_return_fields",
+      "parameters": {
+        "properties": {
+          "country": {
+            "description": "The country to search in. Specified in lowercase ISO 3166-1 alpha-2.\nAlso affects language codes including en, zh, pt, es.",
+            "type": "string"
+          },
+          "fields": {
+            "description": "The place data type to return. For example, `fields=name` specifies the return data type has\nonly the `name` key. Acceptable parameters are `formatted_address`, `geometry`, `name`,\n`place_id` and `all`. `all` means return all canonical types.\nMultiple parameters can be specified in a comma-separated list, e.g., `fields=geometry,name,place_id`",
+            "type": "string"
+          },
+          "language": {
+            "description": "The language in which to return results. Specified in lowercase ISO 639 Set 1.",
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Center latitude of the search radius. Must be provided with longitude and radius.",
+            "type": "number"
+          },
+          "longitude": {
+            "description": "Center longitude of the search radius. Must be provided with latitude and radius.",
+            "type": "number"
+          },
+          "query": {
+            "description": "The text string on which to search, for example: \"restaurant\" or \"123 Main Street\".\nThis must a place name, address, or category of establishments.\nAny other types of input can generate errors and are not guaranteed to return valid results.\nThe service will return candidate matches based on this string and order\nthe results based on their perceived relevance.",
+            "type": "string"
+          },
+          "radius": {
+            "description": "Defines the distance (in meters) within which to return place results. Ignored\nunless latitude and longitude are specified.\nYou may bias results to a specified circle by passing latitude longitude and a radius\nparameter. Doing so instructs the service to prefer showing results within that circle;\nresults outside the defined area may still be displayed. The radius will automatically be\nclamped to a maximum value of 50,000 meters.",
+            "type": "number"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Searches artists on spotify.",
+      "name": "search_spotify_artists",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "From the whole list, return a subsequence starting from offset, with length of limit.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "From the whole list, return a subsequence starting from offset, with length of limit.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search query for spotify.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get news related to science",
+      "name": "get_science_news",
+      "parameters": {
+        "properties": {
+          "lr": {
+            "description": "Language region parameter to specify the desired language and region of the news.\nDefault: en-US",
+            "type": "string"
+          }
+        },
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Given an ISO 8601 datetime string with UTC offset, find its ISO weekday.\n\nISO weekday ranges from [1, 7]. Monday = 1, Sunday = 7",
+      "name": "iso_8601_datetime_with_utc_offset_to_iso_weekday",
+      "parameters": {
+        "properties": {
+          "datetime_str": {
+            "description": "ISO 8601 datetime string with UTC offset.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "datetime_str"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Searches genres on spotify.",
+      "name": "search_spotify_genres",
+      "parameters": {
+        "properties": {
+          "limit": {
+            "description": "From the whole list, return a subsequence starting from offset, with length of limit.",
+            "type": "integer"
+          },
+          "offset": {
+            "description": "From the whole list, return a subsequence starting from offset, with length of limit.",
+            "type": "integer"
+          },
+          "q": {
+            "description": "Search query for spotify.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "q"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get discography info about an artist in spotify.\n\nIncluding but not limited albums, singles.",
+      "name": "spotify_artist_discography",
+      "parameters": {
+        "properties": {
+          "artist_id": {
+            "description": "A single artist id.\nE.g. 4tZwfgrHOc3mvqYlEYSvVi",
+            "type": "string"
+          }
+        },
+        "required": [
+          "artist_id"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Get keyword search suggestions based on user input",
+      "name": "get_search_suggestions",
+      "parameters": {
+        "properties": {
+          "keyword": {
+            "description": "The user input for keyword search suggestions.\nCan be partial words or phrases to get autocomplete suggestions.\nExamples: \"econ\" (might suggest \"economy\", \"economics\"),\n\"tech\" (might suggest \"technology\", \"tech news\"), \"clim\" (might suggest \"climate\")",
+            "type": "string"
+          },
+          "lr": {
+            "description": "Language region parameter to specify the desired language and region of the\nsearch suggestions.\nIf not provided, the default value will be used.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "keyword"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Request current location latitude, longitude, uuid and address.",
+      "name": "get_current_location",
+      "parameters": {
+        "properties": {},
+        "required": [],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+]
